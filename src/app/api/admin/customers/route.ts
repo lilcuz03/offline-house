@@ -12,8 +12,6 @@ import { createClient } from "@supabase/supabase-js";
  * change EMAIL_COLUMN below.
  */
 
-export const dynamic = "force-dynamic";
-
 const EMAIL_COLUMN = "email";
 const PAGE = 1000; // Supabase returns at most 1000 rows per request
 
