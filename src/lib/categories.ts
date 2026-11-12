@@ -141,7 +141,7 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const ANNOUNCEMENTS = [
-  "Free delivery on orders over R600",
+  "Free delivery on orders over R1000",
   "Only our top sellers, nothing filler",
   "Secure checkout and easy returns",
   "Disconnect to reconnect",

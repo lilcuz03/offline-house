@@ -22,6 +22,8 @@ export type CheckoutPayload = {
   shippingId: string;
   /** Which payment service the customer chose. Defaults to PayFast. */
   paymentMethod?: "payfast" | "stitch";
+  /** True only if the customer ticked "Email me offers". Starts unticked. */
+  marketingOptIn?: boolean;
   items: { id: string; quantity: number; variant: string | null }[];
 };
 
@@ -83,7 +85,10 @@ const zar = new Intl.NumberFormat("en-ZA", {
   maximumFractionDigits: 0,
 });
 
-type Fields = Omit<CheckoutPayload, "items" | "shippingId" | "paymentMethod">;
+type Fields = Omit<
+  CheckoutPayload,
+  "items" | "shippingId" | "paymentMethod" | "marketingOptIn"
+>;
 type Errors = Partial<Record<keyof Fields, string>>;
 
 const EMPTY: Fields = {
@@ -177,6 +182,8 @@ export default function CheckoutForm({
   const [paymentMethod, setPaymentMethod] = useState<"payfast" | "stitch">(
     paymentOptions[0]?.id ?? "payfast",
   );
+  // Always starts unticked: marketing emails need the customer to opt in
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -224,6 +231,7 @@ export default function CheckoutForm({
         ...values,
         shippingId,
         paymentMethod,
+        marketingOptIn,
         items: items.map((i) => ({
           id: i.id,
           quantity: i.quantity,
@@ -430,6 +438,30 @@ export default function CheckoutForm({
                 />
               </Field>
             </div>
+
+            {/* Marketing consent: optional, and never ticked for the customer */}
+            <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-lg text-[15px] text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-deep">
+              <input
+                type="checkbox"
+                name="marketingOptIn"
+                checked={marketingOptIn}
+                onChange={(e) => setMarketingOptIn(e.target.checked)}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-(--ink)"
+              />
+              <span className="leading-snug">
+                Email me offers and news from Offline House
+                <span className="block text-sm text-muted">
+                  Optional. You can unsubscribe at any time. See our{" "}
+                  <Link
+                    href="/privacy"
+                    className="underline underline-offset-4 hover:text-ink"
+                  >
+                    privacy policy
+                  </Link>
+                  .
+                </span>
+              </span>
+            </label>
           </fieldset>
 
           <fieldset>

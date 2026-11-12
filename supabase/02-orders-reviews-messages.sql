@@ -109,6 +109,10 @@ create table if not exists public.orders (
   created_at timestamptz not null default now()
 );
 
+alter table public.orders
+  add column if not exists marketing_opt_in boolean not null default false,
+  add column if not exists marketing_opt_in_at timestamptz;
+
 create table if not exists public.order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders(id) on delete cascade,

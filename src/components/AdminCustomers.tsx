@@ -22,6 +22,7 @@ type Customer = {
   total_cents: number;
   first_order_at: string;
   last_order_at: string;
+  marketing_opt_in: boolean;
 };
 
 type Segment = "all" | "repeat" | "big" | "lapsed";
@@ -150,6 +151,12 @@ export default function AdminCustomers() {
     return list;
   }, [customers, segment, sort, search]);
 
+  // Only people who ticked "Email me offers" on their latest order
+  const agreed = useMemo(
+    () => shown.filter((c) => c.marketing_opt_in),
+    [shown],
+  );
+
   const repeatRate = counts.all
     ? Math.round((counts.repeat / counts.all) * 100)
     : 0;
@@ -160,12 +167,14 @@ export default function AdminCustomers() {
     : 0;
 
   async function copyEmails() {
-    if (shown.length === 0) return;
+    if (agreed.length === 0) return;
     try {
-      await navigator.clipboard.writeText(shown.map((c) => c.email).join(", "));
+      await navigator.clipboard.writeText(
+        agreed.map((c) => c.email).join(", "),
+      );
       setIsError(false);
       setMessage(
-        `Copied ${shown.length} email${shown.length === 1 ? "" : "s"}.`,
+        `Copied ${agreed.length} email${agreed.length === 1 ? "" : "s"}.`,
       );
     } catch {
       setIsError(true);
@@ -174,7 +183,7 @@ export default function AdminCustomers() {
   }
 
   function exportCsv() {
-    if (shown.length === 0) return;
+    if (agreed.length === 0) return;
     const header = [
       "Email",
       "Orders",
@@ -184,7 +193,7 @@ export default function AdminCustomers() {
       "Last order",
       "Segments",
     ];
-    const rows = shown.map((c) => [
+    const rows = agreed.map((c) => [
       c.email,
       c.orders,
       (c.total_cents / 100).toFixed(2),
@@ -342,17 +351,17 @@ export default function AdminCustomers() {
           <div className="flex gap-2 sm:ml-auto">
             <button
               onClick={copyEmails}
-              disabled={shown.length === 0}
+              disabled={agreed.length === 0}
               className="h-11 flex-1 rounded-full border border-line px-5 text-sm text-ink transition-colors duration-300 hover:border-ink disabled:opacity-50 sm:flex-none"
             >
-              Copy emails
+              Copy emails ({agreed.length})
             </button>
             <button
               onClick={exportCsv}
-              disabled={shown.length === 0}
+              disabled={agreed.length === 0}
               className="h-11 flex-1 rounded-full bg-ink px-5 text-sm text-white transition-colors duration-300 hover:bg-gold hover:text-ink disabled:opacity-50 sm:flex-none"
             >
-              Export CSV
+              Export CSV ({agreed.length})
             </button>
           </div>
         </div>
@@ -366,9 +375,10 @@ export default function AdminCustomers() {
             : `${shown.length} of ${customers.length} customer${customers.length === 1 ? "" : "s"}. ${hint[segment]}`}
         </p>
         <p className="mt-1 text-xs text-muted">
-          Only email people who agreed to hear from you (POPIA). A consent tick
-          at checkout is the next step; until then, use these emails for order
-          service only.
+          Copy emails and Export CSV only include customers who ticked
+          &quot;Email me offers&quot; on their latest order (POPIA). Orders
+          placed before the tick existed are not included, so use those emails
+          for order service only.
         </p>
 
         <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-white/50">
@@ -402,6 +412,11 @@ export default function AdminCustomers() {
                   {isLapsed(c) && (
                     <span className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">
                       Lapsed
+                    </span>
+                  )}
+                  {c.marketing_opt_in && (
+                    <span className="rounded-full bg-sage/40 px-2.5 py-0.5 text-xs text-ink">
+                      Accepts offers
                     </span>
                   )}
                 </p>

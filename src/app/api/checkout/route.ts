@@ -58,6 +58,8 @@ export async function POST(request: Request) {
   const shippingId = str(body.shippingId);
   const method: "payfast" | "stitch" =
     body.paymentMethod === "stitch" ? "stitch" : "payfast";
+  // Only a real "true" counts as consent. Anything else is treated as no.
+  const marketingOptIn = body.marketingOptIn === true;
 
   const detailsOk =
     EMAIL_RE.test(email) &&
@@ -181,6 +183,9 @@ export async function POST(request: Request) {
       subtotal_cents: subtotalCents,
       total_cents: totalCents,
       payment_provider: method,
+      // Did the customer tick "Email me offers"? The time is our proof of consent.
+      marketing_opt_in: marketingOptIn,
+      marketing_opt_in_at: marketingOptIn ? new Date().toISOString() : null,
       // Sandbox payments are test orders and stay out of the sales reports
       is_test: method === "payfast" ? pay!.sandbox : stitch!.test,
     })

@@ -23,7 +23,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const DESCRIPTION =
-  "Only the top-selling products: chargers, cables, power banks, phone cases and more, plus home, living, beauty and everyday essentials. Free delivery on orders over R600.";
+  "Only the top-selling products: chargers, cables, power banks, phone cases and more, plus home, living, beauty and everyday essentials. Free delivery on orders over R1000.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

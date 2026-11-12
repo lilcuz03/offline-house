@@ -18,7 +18,7 @@ export const SHIPPING_OPTIONS: ShippingOption[] = [
 ];
 
 /** Orders at or above this subtotal (in rands) get free standard delivery. */
-export const FREE_DELIVERY_THRESHOLD = 600;
+export const FREE_DELIVERY_THRESHOLD = 1000;
 
 /** The delivery option the free-delivery offer applies to. */
 const FREE_DELIVERY_OPTION_ID = "standard";

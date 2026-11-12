@@ -23,6 +23,8 @@ type Customer = {
   total_cents: number;
   first_order_at: string;
   last_order_at: string;
+  /** Did their most recent paid order tick "Email me offers"? */
+  marketing_opt_in: boolean;
 };
 
 export async function GET(req: Request) {
@@ -63,7 +65,7 @@ export async function GET(req: Request) {
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await admin
       .from("orders")
-      .select(`id, total_cents, created_at, ${EMAIL_COLUMN}`)
+      .select(`id, total_cents, created_at, marketing_opt_in, ${EMAIL_COLUMN}`)
       .eq("payment_status", "paid")
       .eq("is_test", false)
       .order("created_at", { ascending: true })
@@ -88,6 +90,7 @@ export async function GET(req: Request) {
     }
     const total = Number(r.total_cents) || 0;
     const at = String(r.created_at);
+    const optIn = r.marketing_opt_in === true;
     const c = byEmail.get(email);
     if (!c) {
       byEmail.set(email, {
@@ -96,12 +99,17 @@ export async function GET(req: Request) {
         total_cents: total,
         first_order_at: at,
         last_order_at: at,
+        marketing_opt_in: optIn,
       });
     } else {
       c.orders += 1;
       c.total_cents += total;
       if (at < c.first_order_at) c.first_order_at = at;
-      if (at > c.last_order_at) c.last_order_at = at;
+      // Their latest order decides whether they currently accept offers
+      if (at >= c.last_order_at) {
+        c.last_order_at = at;
+        c.marketing_opt_in = optIn;
+      }
     }
   }
 
