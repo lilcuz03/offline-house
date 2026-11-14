@@ -85,10 +85,11 @@ export default function AdminDiscounts() {
       if (cancelled) return;
       if (!res || !res.ok) {
         setIsError(true);
+        // Show the real reason, so a problem can be fixed rather than guessed at
         setMessage(
-          json.error?.includes("discount_codes")
-            ? "The discount codes table is missing. Run the discount-codes SQL script first."
-            : (json.error ?? "Could not load discount codes."),
+          json.error
+            ? `Could not load discount codes. The server said: ${json.error}`
+            : "Could not load discount codes.",
         );
       } else {
         const now = Date.now();
