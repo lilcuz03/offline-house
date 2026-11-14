@@ -10,7 +10,8 @@ import { getSupabase, supabaseConfigured } from "@/lib/supabase";
  *
  * Counts paid orders only, and leaves out sandbox/test orders (is_test).
  * Profit is product profit: selling price minus the cost price saved at the
- * moment of sale. It does not include delivery costs or PayFast fees.
+ * moment of sale, minus any discount code the customer used. It does not
+ * include delivery costs or PayFast fees.
  */
 
 type CostEmbed =
@@ -30,6 +31,7 @@ type Order = {
   id: string;
   created_at: string;
   total_cents: number;
+  discount_cents: number;
   order_items: Item[];
 };
 
@@ -92,7 +94,7 @@ export default function AdminDashboard() {
       let q = sb
         .from("orders")
         .select(
-          "id, created_at, total_cents, order_items(product_id, name, quantity, unit_price_cents, order_item_costs(unit_cost_cents))",
+          "id, created_at, total_cents, discount_cents, order_items(product_id, name, quantity, unit_price_cents, order_item_costs(unit_cost_cents))",
         )
         .eq("payment_status", "paid")
         .eq("is_test", false)
@@ -109,7 +111,9 @@ export default function AdminDashboard() {
         setError(
           err.message.includes("is_test")
             ? "The orders table is missing the is_test column. Run the dashboard SQL script first."
-            : err.message,
+            : err.message.includes("discount_cents")
+              ? "The orders table is missing the discount_cents column. Run the discount codes SQL script first."
+              : err.message,
         );
         setOrders([]);
       } else {
@@ -210,9 +214,13 @@ export default function AdminDashboard() {
       const when = new Date(o.created_at);
       const b = perBucket.get(byMonth ? monthKey(when) : dayKey(when));
       revenue += o.total_cents;
+      // A discount code lowers what we earned, so take it off the profit too
+      const disc = o.discount_cents ?? 0;
+      profit -= disc;
       if (b) {
         b.revenue += o.total_cents;
         b.orders += 1;
+        b.profit -= disc;
       }
       for (const it of o.order_items) {
         const e = it.order_item_costs;
@@ -336,7 +344,7 @@ export default function AdminDashboard() {
           </p>
           <p className="mt-1 text-xs text-muted">
             {costCoverage === 100
-              ? "Before delivery costs and fees"
+              ? "After discounts, before delivery costs and fees"
               : `Cost known for ${costCoverage}% of items sold`}
           </p>
         </div>

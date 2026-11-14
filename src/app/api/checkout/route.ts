@@ -3,6 +3,7 @@ import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { SHIPPING_OPTIONS, shippingPriceFor } from "@/lib/shipping";
 import { buildPayment, getPayfastConfig } from "@/lib/payfast";
 import { createStitchPayment, getStitchConfig } from "@/lib/stitch";
+import { checkDiscount, normaliseCode } from "@/lib/discounts";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const UUID_RE =
@@ -60,6 +61,7 @@ export async function POST(request: Request) {
     body.paymentMethod === "stitch" ? "stitch" : "payfast";
   // Only a real "true" counts as consent. Anything else is treated as no.
   const marketingOptIn = body.marketingOptIn === true;
+  const discountCode = normaliseCode(body.discountCode);
 
   const detailsOk =
     EMAIL_RE.test(email) &&
@@ -161,7 +163,24 @@ export async function POST(request: Request) {
   const shippingCents = Math.round(
     shippingPriceFor(shipping, subtotalCents / 100) * 100,
   );
-  const totalCents = subtotalCents + shippingCents;
+
+  // Discount code: worked out here from the database, never trusted from the browser
+  let discountCents = 0;
+  if (discountCode) {
+    const result = await checkDiscount(db, {
+      code: discountCode,
+      email,
+      subtotalCents,
+      isTest: method === "payfast" ? pay!.sandbox : stitch!.test,
+    });
+    if (!result.ok) return fail(result.error, 409);
+    discountCents = result.discountCents;
+  }
+  const totalCents = subtotalCents - discountCents + shippingCents;
+  // PayFast will not take tiny amounts, so keep discounted orders above R5
+  if (discountCents > 0 && totalCents < 500) {
+    return fail("Orders must be at least R5 after the discount.", 409);
+  }
 
   /* ---- 4. Save the order (unpaid) ---- */
   const { data: order, error: orderError } = await db
@@ -186,6 +205,9 @@ export async function POST(request: Request) {
       // Did the customer tick "Email me offers"? The time is our proof of consent.
       marketing_opt_in: marketingOptIn,
       marketing_opt_in_at: marketingOptIn ? new Date().toISOString() : null,
+      // Which discount code was used, and how much it took off (in cents)
+      discount_code: discountCents > 0 ? discountCode : null,
+      discount_cents: discountCents,
       // Sandbox payments are test orders and stay out of the sales reports
       is_test: method === "payfast" ? pay!.sandbox : stitch!.test,
     })

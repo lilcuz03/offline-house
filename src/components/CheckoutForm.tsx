@@ -24,6 +24,8 @@ export type CheckoutPayload = {
   paymentMethod?: "payfast" | "stitch";
   /** True only if the customer ticked "Email me offers". Starts unticked. */
   marketingOptIn?: boolean;
+  /** A discount code the customer applied. The server checks it again. */
+  discountCode?: string;
   items: { id: string; quantity: number; variant: string | null }[];
 };
 
@@ -79,15 +81,27 @@ const PROVINCES = [
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-const zar = new Intl.NumberFormat("en-ZA", {
+const zarWhole = new Intl.NumberFormat("en-ZA", {
   style: "currency",
   currency: "ZAR",
   maximumFractionDigits: 0,
 });
+const zarCents = new Intl.NumberFormat("en-ZA", {
+  style: "currency",
+  currency: "ZAR",
+});
+// Whole rands as before, but show cents when a discount leaves some
+const zar = {
+  format: (n: number) =>
+    Number.isInteger(Math.round(n * 100) / 100) &&
+    Math.round(n * 100) % 100 === 0
+      ? zarWhole.format(n)
+      : zarCents.format(n),
+};
 
 type Fields = Omit<
   CheckoutPayload,
-  "items" | "shippingId" | "paymentMethod" | "marketingOptIn"
+  "items" | "shippingId" | "paymentMethod" | "marketingOptIn" | "discountCode"
 >;
 type Errors = Partial<Record<keyof Fields, string>>;
 
@@ -184,6 +198,18 @@ export default function CheckoutForm({
   );
   // Always starts unticked: marketing emails need the customer to opt in
   const [marketingOptIn, setMarketingOptIn] = useState(false);
+  // Discount code: what was typed, and what the server said it is worth
+  const [codeInput, setCodeInput] = useState("");
+  const [applied, setApplied] = useState<{
+    code: string;
+    discountCents: number;
+    email: string;
+    subtotal: number;
+  } | null>(null);
+  const [codeMsg, setCodeMsg] = useState<{ ok: boolean; text: string } | null>(
+    null,
+  );
+  const [applying, setApplying] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -191,7 +217,16 @@ export default function CheckoutForm({
 
   const shipping = shippingOptions.find((s) => s.id === shippingId);
   const shippingCost = shipping?.price ?? 0;
-  const total = subtotal + shippingCost;
+  // A code only counts while the email and bag are the same as when it was applied
+  const activeDiscount =
+    applied &&
+    applied.email === values.email.trim().toLowerCase() &&
+    applied.subtotal === subtotal
+      ? applied
+      : null;
+  const discountRands = activeDiscount ? activeDiscount.discountCents / 100 : 0;
+  const total =
+    Math.round((subtotal - discountRands + shippingCost) * 100) / 100;
   const count = useMemo(
     () => items.reduce((n, i) => n + i.quantity, 0),
     [items],
@@ -232,6 +267,7 @@ export default function CheckoutForm({
         shippingId,
         paymentMethod,
         marketingOptIn,
+        discountCode: activeDiscount?.code,
         items: items.map((i) => ({
           id: i.id,
           quantity: i.quantity,
@@ -253,6 +289,61 @@ export default function CheckoutForm({
       setSubmitting(false);
     }
   };
+
+  async function applyCode() {
+    const code = codeInput.trim();
+    setCodeMsg(null);
+    if (!code) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) {
+      setCodeMsg({
+        ok: false,
+        text: "Enter your email address above first. Each code can be used once per email.",
+      });
+      return;
+    }
+    setApplying(true);
+    try {
+      const res = await fetch("/api/discounts/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code,
+          email: values.email,
+          paymentMethod,
+          items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.code) {
+        setApplied(null);
+        setCodeMsg({
+          ok: false,
+          text: data?.error ?? "That discount code isn't valid.",
+        });
+      } else {
+        setApplied({
+          code: data.code,
+          discountCents: data.discountCents,
+          email: values.email.trim().toLowerCase(),
+          subtotal,
+        });
+        setCodeMsg({ ok: true, text: `${data.code} applied.` });
+      }
+    } catch {
+      setCodeMsg({
+        ok: false,
+        text: "We couldn't check that code. Please try again.",
+      });
+    } finally {
+      setApplying(false);
+    }
+  }
+
+  function removeCode() {
+    setApplied(null);
+    setCodeInput("");
+    setCodeMsg(null);
+  }
 
   /* Wait for the saved bag before deciding it's empty */
   if (!hydrated) {
@@ -328,6 +419,12 @@ export default function CheckoutForm({
           <dt className="text-muted">Subtotal</dt>
           <dd className="text-ink">{zar.format(subtotal)}</dd>
         </div>
+        {activeDiscount && (
+          <div className="flex justify-between">
+            <dt className="text-muted">Discount ({activeDiscount.code})</dt>
+            <dd className="text-ink">-{zar.format(discountRands)}</dd>
+          </div>
+        )}
         <div className="flex justify-between">
           <dt className="text-muted">Delivery</dt>
           <dd className="text-ink">
@@ -740,6 +837,67 @@ export default function CheckoutForm({
               </div>
             </fieldset>
           )}
+
+          <fieldset>
+            <legend className="font-serif text-3xl font-light text-ink">
+              Discount code
+            </legend>
+            <div className="mt-5 flex gap-3">
+              <input
+                id="discountCode"
+                name="discountCode"
+                value={codeInput}
+                onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    applyCode();
+                  }
+                }}
+                placeholder="Enter code"
+                autoComplete="off"
+                aria-label="Discount code"
+                aria-describedby="discount-msg"
+                className={inputClass()}
+              />
+              <button
+                type="button"
+                onClick={applyCode}
+                disabled={applying || !codeInput.trim()}
+                className="h-14 shrink-0 rounded-full border border-ink px-7 text-[15px] text-ink transition-colors duration-300 hover:bg-ink hover:text-white disabled:opacity-50"
+              >
+                {applying ? "Checking" : "Apply"}
+              </button>
+            </div>
+            <div
+              id="discount-msg"
+              role="status"
+              className="mt-2 text-sm"
+            >
+              {applied && !activeDiscount ? (
+                <p className="text-muted">
+                  Your email or bag changed. Press Apply again to check the
+                  code.
+                </p>
+              ) : codeMsg ? (
+                <p className={codeMsg.ok ? "text-ink" : "text-sale"}>
+                  {codeMsg.text}
+                  {codeMsg.ok && activeDiscount && (
+                    <>
+                      {" "}
+                      <button
+                        type="button"
+                        onClick={removeCode}
+                        className="underline underline-offset-4 hover:text-muted"
+                      >
+                        Remove
+                      </button>
+                    </>
+                  )}
+                </p>
+              ) : null}
+            </div>
+          </fieldset>
 
           <div>
             {formError && (
