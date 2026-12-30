@@ -397,8 +397,7 @@ export default function Hero() {
             className="animate-fade-up mt-8 max-w-[44ch] text-base leading-relaxed text-ink/70 sm:text-lg"
             style={{ animationDelay: "600ms" }}
           >
-            Chargers, cables and cases made to last, plus the home and everyday
-            pieces that help you put the screen down.
+            Everyday essentials, beauty picks and easy gifts, all in one place.
           </p>
 
           <div
