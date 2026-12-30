@@ -20,11 +20,7 @@ export default function HeroShop() {
     >
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-10">
         <div className="animate-fade-up flex flex-col items-center text-center">
-          {/* 3D store name */}
-          <p className="font-serif text-[clamp(2rem,8vw,3.5rem)] font-semibold uppercase leading-none tracking-[0.08em] text-ink [text-shadow:0_1px_0_var(--gold),0_2px_0_var(--gold),0_3px_0_var(--gold),0_4px_0_var(--gold-deep),0_5px_0_var(--gold-deep),0_12px_18px_rgb(0_0_0/0.22)]">
-            Offline House
-          </p>
-          <p className="mt-4 text-xs uppercase tracking-[0.3em] text-gold-deep">
+          <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">
             Disconnect to reconnect
           </p>
 

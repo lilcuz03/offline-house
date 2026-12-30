@@ -8,11 +8,21 @@ import Newsletter from "@/components/home/newsletter";
 import BrandedPrinting from "@/components/home/BrandedPrinting";
 import ServiceQuality from "@/components/home/ServiceQuality";
 import Hero from "../components/home/HeroShop";
+import ProductHero from "@/components/home/ProductHero";
 
 export default function Home() {
   return (
     <>
-      <Hero />
+      <Suspense
+        fallback={
+          <div
+            className="min-h-[36rem]"
+            aria-hidden="true"
+          />
+        }
+      >
+        <ProductHero />
+      </Suspense>
       <CategoryShowcase />
       <Suspense
         fallback={
