@@ -219,6 +219,9 @@ export default function Footer({
                   </li>
                 ))}
                 <li>
+                  <FooterLink href="/#printing">Branding</FooterLink>
+                </li>
+                <li>
                   <FooterLink href="/collections/deals">Deals</FooterLink>
                 </li>
               </ul>

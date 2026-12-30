@@ -44,7 +44,7 @@ export default function BrandedPrinting() {
     <section
       id="printing"
       aria-labelledby="printing-heading"
-      className="py-16 sm:py-24"
+      className="scroll-mt-48 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">

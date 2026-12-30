@@ -259,6 +259,13 @@ export default function Header() {
       mega: true,
     })),
     {
+      slug: "branding",
+      label: "Branding",
+      href: "/#printing",
+      accent: ACCENTS.gold,
+      mega: false,
+    },
+    {
       slug: "deals",
       label: "Deals",
       href: "/collections/deals",
@@ -677,6 +684,12 @@ export default function Header() {
                   slug: "top-sellers",
                   label: "Top sellers",
                   href: "/collections/top-sellers",
+                  accent: ACCENTS.gold,
+                },
+                {
+                  slug: "branding",
+                  label: "Branding",
+                  href: "/#printing",
                   accent: ACCENTS.gold,
                 },
               ].map((item, i) => (
