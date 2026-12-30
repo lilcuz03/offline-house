@@ -352,7 +352,7 @@ export default function Header() {
               >
                 <SearchIcon size={17} />
                 <span className="flex-1 truncate">
-                  Search chargers, cables, cases
+                  Search essentials, beauty and gifts
                 </span>
                 <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[10px] text-muted">
                   Ctrl K
@@ -565,7 +565,7 @@ export default function Header() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search chargers, cables, cases"
+                  placeholder="Search essentials, beauty and gifts"
                   autoComplete="off"
                   className="w-full bg-transparent font-serif text-2xl text-ink placeholder:text-muted/70 focus:outline-none sm:text-4xl"
                 />
@@ -663,7 +663,7 @@ export default function Header() {
               className="flex h-12 w-full items-center gap-3 rounded-full border border-line px-4 text-left text-sm text-muted"
             >
               <SearchIcon size={18} />
-              Search chargers, cables, cases
+              Search essentials, beauty and gifts
             </button>
           </div>
 
