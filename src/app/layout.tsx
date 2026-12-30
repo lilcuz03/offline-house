@@ -23,7 +23,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const DESCRIPTION =
-  "Top-selling essentials, beauty and gifting products. Free delivery on orders of R1000 or more.";
+  "Top-selling essentials, beauty and gifting products. Free delivery on orders of R1000 or more. Branded printing on clothing and items.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
