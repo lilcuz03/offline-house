@@ -11,9 +11,7 @@ export const metadata: Metadata = {
 };
 
 const rand = (n: number) => `R${n.toLocaleString("en-GB")}`;
-const options = SHIPPING_OPTIONS.map(
-  (o) => `${o.label.toLowerCase()} is ${rand(o.price)} and takes ${o.eta}`,
-).join(", and ");
+
 
 /*
  * DRAFT answers. Prices and times come from src/lib/shipping.ts so they always
@@ -72,7 +70,7 @@ const FAQS: FaqItem[] = [
   {
     category: "Delivery",
     question: "How much is delivery and how long does it take?",
-    answer: `Standard ${options.replace(/^standard delivery/i, "delivery")}. Orders of ${rand(FREE_DELIVERY_THRESHOLD)} or more get free standard delivery. Times are in working days and are estimates. Remote areas can take a little longer.`,
+    answer: `Courier delivery is ${rand(SHIPPING_OPTIONS[0].price)} per package and takes ${SHIPPING_OPTIONS[0].eta}. Orders of ${rand(FREE_DELIVERY_THRESHOLD)} or more are delivered free.`,
   },
   {
     category: "Delivery",
@@ -98,12 +96,7 @@ const FAQS: FaqItem[] = [
     answer:
       "You have the right to return a faulty, unsafe or not-as-described item within 6 months of delivery for a repair, replacement or refund. We cover the return costs. Contact us with your order number and a photo if you can.",
   },
-  {
-    category: "Products",
-    question: "Which charger or cable is right for my phone?",
-    answer:
-      "Check the product page for compatibility and charging speeds. If you are not sure, contact us with your phone model and we will point you to the right one.",
-  },
+  
   {
     category: "Account",
     question: "Do I need an account to order?",

@@ -178,7 +178,7 @@ export default function DealsCountdown({
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-white/85 sm:text-lg">
             {expired
               ? "New prices land soon. Browse what's still in stock."
-              : "Chargers, cables and home picks, marked down until the clock runs out. Then prices go back up."}
+              : "Essentials, beauty and gifts, marked down until the clock runs out. Then prices go back up."}
           </p>
 
           {/* Countdown. Visual only; the sentence below is what screen readers get. */}

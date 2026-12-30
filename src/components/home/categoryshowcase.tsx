@@ -9,10 +9,8 @@ const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 // Desktop bento layout: the first category gets the tall feature tile.
 const SPANS = [
   "sm:col-span-2 lg:col-span-6 lg:row-span-2",
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-3",
+  "lg:col-span-6",
+  "lg:col-span-6",
 ];
 
 function useInView<T extends HTMLElement>() {

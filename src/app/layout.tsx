@@ -23,12 +23,12 @@ const cormorant = Cormorant_Garamond({
 });
 
 const DESCRIPTION =
-  "Only the top-selling products: chargers, cables, power banks, phone cases and more, plus home, living, beauty and everyday essentials. Free delivery on orders over R1000.";
+  "Top-selling essentials, beauty and gifting products. Free delivery on orders of R1000 or more.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Offline House | Top-selling tech, home and everyday essentials",
+    default: "Offline House | Essentials, beauty and gifting",
     template: "%s | Offline House",
   },
   description: DESCRIPTION,

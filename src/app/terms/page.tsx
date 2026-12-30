@@ -79,7 +79,7 @@ export default function TermsPage() {
           id: "delivery",
           title: "Delivery",
           paragraphs: [
-            "Delivery options, prices and estimated times are on our delivery page and are shown again at checkout. Estimated times are a guide, not a guarantee.",
+            "Delivery takes 7 to 14 working days after your payment is confirmed.Delivery options, prices and estimated times are on our delivery page and are shown again at checkout.Estimated times are a guide, not a guarantee.",
             "The products become yours when you have paid for them. The risk of loss or damage passes to you when the order is delivered to the address you gave us.",
           ],
           content: (

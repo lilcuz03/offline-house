@@ -56,14 +56,8 @@ const DEFAULT_SHIPPING: ShippingOption[] = [
   {
     id: "standard",
     label: "Standard delivery",
-    eta: "3 to 5 working days",
-    price: 99,
-  },
-  {
-    id: "express",
-    label: "Express delivery",
-    eta: "1 to 2 working days",
-    price: 149,
+    eta: "7 to 14 working days (Ts & Cs apply)",
+    price: 200,
   },
 ];
 

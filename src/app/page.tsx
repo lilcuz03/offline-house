@@ -26,7 +26,7 @@ export default function Home() {
       <Suspense fallback={null}>
         <DealsLive />
       </Suspense>
-      <Reviews />
+      {/* <Reviews /> */}
       <Newsletter />
       {/* Next sections go here */}
     </>

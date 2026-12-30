@@ -54,18 +54,6 @@ const SAMPLE_FAQS: FaqItem[] = [
     answer:
       "Once we've received and checked your return, we'll refund the original payment method and let you know by email.",
   },
-  {
-    category: "Products",
-    question: "Do your tech products come with a warranty?",
-    answer:
-      "Tech items carry a warranty against manufacturing faults. If something stops working, contact us and we'll sort a repair, replacement or refund.",
-  },
-  {
-    category: "Products",
-    question: "Which charger or cable is right for my phone?",
-    answer:
-      "Check the product page for compatibility and charging speeds. If you're unsure, message us with your phone model and we'll point you to the right one.",
-  },
 ];
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";

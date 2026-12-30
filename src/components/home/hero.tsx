@@ -37,66 +37,6 @@ const PICS: {
   enter: number;
 }[] = [
   {
-    label: "GaN chargers",
-    href: "/collections/chargers-adapters",
-    src: "/hero/charger.png",
-    icon: "charger",
-    accent: "var(--cat-tech)",
-    pos: "hidden lg:block left-0 top-[3%] h-52 w-40",
-    rotate: -6,
-    depth: 34,
-    float: "7s",
-    enter: 300,
-  },
-  {
-    label: "Braided cables",
-    href: "/collections/cables-usb",
-    src: "/hero/cable.png",
-    icon: "cable",
-    accent: "var(--gold)",
-    pos: "hidden lg:block right-0 top-[6%] h-44 w-44",
-    rotate: 6,
-    depth: -28,
-    float: "8s",
-    enter: 450,
-  },
-  {
-    label: "Phone cases",
-    href: "/collections/phone-cases",
-    src: "/hero/case.png",
-    icon: "case",
-    accent: "var(--cat-beauty)",
-    pos: "hidden lg:block left-[3%] top-[40%] h-44 w-36",
-    rotate: 4,
-    depth: -40,
-    float: "9s",
-    enter: 600,
-  },
-  {
-    label: "Earbuds",
-    href: "/collections/earbuds-audio",
-    src: "/hero/earbuds.png",
-    icon: "earbuds",
-    accent: "var(--cat-essentials)",
-    pos: "hidden lg:block right-[3%] top-[38%] h-52 w-40",
-    rotate: -4,
-    depth: 24,
-    float: "6.5s",
-    enter: 750,
-  },
-  {
-    label: "Power banks",
-    href: "/collections/power-banks",
-    src: "/hero/powerbank.png",
-    icon: "powerbank",
-    accent: "var(--cat-tech)",
-    pos: "hidden lg:block left-0 bottom-[2%] h-40 w-40",
-    rotate: -3,
-    depth: 30,
-    float: "7.5s",
-    enter: 900,
-  },
-  {
     label: "Skincare tools",
     href: "/collections/skincare-tools",
     src: "/hero/skincare.png",
@@ -108,30 +48,7 @@ const PICS: {
     float: "8.5s",
     enter: 1050,
   },
-  {
-    label: "Lighting",
-    href: "/collections/lighting",
-    src: "/hero/lamp.png",
-    icon: "lamp",
-    accent: "var(--gold)",
-    pos: "hidden xl:block left-[19%] top-0 h-28 w-28",
-    rotate: 8,
-    depth: -22,
-    float: "6s",
-    enter: 1200,
-  },
-  {
-    label: "Kitchen",
-    href: "/collections/kitchen",
-    src: "/hero/kitchen.png",
-    icon: "kitchen",
-    accent: "var(--cat-essentials)",
-    pos: "hidden xl:block right-[19%] bottom-0 h-28 w-28",
-    rotate: -8,
-    depth: 22,
-    float: "7s",
-    enter: 1350,
-  },
+  
 ];
 
 function PicGlyph({ name, size = 22 }: { name: Glyph; size?: number }) {
@@ -322,11 +239,7 @@ const TRUST = [
     body: "Tracked from our door to yours",
     path: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01",
   },
-  {
-    title: "Warranty on every tech item",
-    body: "If it fails, we replace it",
-    path: "M12 3 5 6v5c0 4.4 2.9 8 7 10 4.1-2 7-5.6 7-10V6l-7-3ZM9 12l2 2 4-4",
-  },
+  
   {
     title: "Easy returns",
     body: "Changed your mind? Send it back",
@@ -548,7 +461,7 @@ export default function Hero() {
 
       {/* Trust bar */}
       <div className="border-t border-line bg-ivory/70 backdrop-blur">
-        <ul className="mx-auto grid max-w-7xl gap-px px-5 py-5 sm:grid-cols-3 sm:px-6">
+        <ul className="mx-auto grid max-w-7xl gap-px px-5 py-5 sm:grid-cols-2 sm:px-6">
           {TRUST.map((item, i) => (
             <li
               key={item.title}

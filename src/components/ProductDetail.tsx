@@ -40,7 +40,7 @@ const zar = new Intl.NumberFormat("en-ZA", {
 
 /* Placeholder copy. Replace with your real policies. */
 const DEFAULT_DELIVERY =
-  "We ship across South Africa. You'll get a tracking link as soon as your order leaves us.";
+  "Delivery takes 7 to 14 working days across South Africa. Ts & Cs apply.";
 const DEFAULT_RETURNS =
   "Changed your mind? Send it back unused in its original packaging and we'll sort a refund or exchange.";
 

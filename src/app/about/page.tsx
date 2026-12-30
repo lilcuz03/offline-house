@@ -4,7 +4,7 @@ import AboutPage from "@/components/AboutPage";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "Offline House sells only the top-selling products: tech, home, living, beauty and everyday essentials. Disconnect to reconnect.",
+    "Offline House sells top-selling essentials, beauty and gifting products. Disconnect to reconnect.",
   alternates: { canonical: "/about" },
 };
 
@@ -12,7 +12,7 @@ export default function About() {
   return (
     <AboutPage
       headline="Only what earns its place on the shelf."
-      intro="Offline House is a South African shop built on one rule: we only sell the things people actually keep buying. Tech that keeps up, and home pieces that help you put it down."
+      intro="Offline House is a South African shop built on one rule: we only sell the things people actually keep buying. Essentials, beauty and gifts, chosen with care."
       chapters={[
         {
           title: "Why we exist",
@@ -25,7 +25,7 @@ export default function About() {
           title: "How we choose",
           paragraphs: [
             "We start with what sells most and what people come back for. If a product is not earning its place, it does not make the shelf, which is why you will not find pages of filler here.",
-            "We are starting with tech, the chargers, cables, phone cases and power banks you use every day, and growing into home, living, beauty and everyday essentials.",
+            "We focus on three things: essentials, beauty and gifting.",
           ],
         },
         {

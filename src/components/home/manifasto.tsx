@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useState, useSyncExternalStore } from "react";
 
 const TEXT =
-  "We make the things that keep your devices charged, so you can put them down. Chargers and cables built to outlast the season. Home pieces that give your evenings back. Fewer notifications, more of everything else.";
+  "We pick the things you reach for every day, so you can spend less time searching. Essentials that earn their place. Beauty that feels like time for yourself. Gifts that are easy to give..";
 
 const WORDS = TEXT.split(" ");
 

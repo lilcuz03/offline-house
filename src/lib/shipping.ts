@@ -12,9 +12,14 @@ export type ShippingOption = {
   price: number;
 };
 
+
 export const SHIPPING_OPTIONS: ShippingOption[] = [
-  { id: "standard", label: "Standard delivery", eta: "3 to 5 working days", price: 99 },
-  { id: "express", label: "Express delivery", eta: "1 to 2 working days", price: 149 },
+  {
+    id: "standard",
+    label: "Standard delivery",
+    eta: "7 to 14 working days (Ts & Cs apply)",
+    price: 200,
+  },
 ];
 
 /** Orders at or above this subtotal (in rands) get free standard delivery. */

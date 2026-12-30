@@ -88,7 +88,7 @@ export default function SearchResults({ query, products }: SearchResultsProps) {
             type="search"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="Search chargers, cables, cases"
+            placeholder="Search essentials, beauty, gifts"
             autoComplete="off"
             className="w-full bg-transparent text-xl placeholder:text-muted/70 focus:outline-none sm:text-2xl"
           />
@@ -142,7 +142,7 @@ export default function SearchResults({ query, products }: SearchResultsProps) {
             {hasQuery && (
               <p className="mt-2 text-muted">
                 Check the spelling, or search for something broader like
-                &ldquo;charger&rdquo;.
+                &ldquo;gift&rdquo;.
               </p>
             )}
             <ul className="mt-5 flex flex-wrap gap-2">

@@ -167,7 +167,7 @@ export default function Footer({
               Disconnect to reconnect.
             </p>
             <p className="mt-5 max-w-[38ch] text-[15px] leading-relaxed text-white/65">
-              Tech that keeps up, and home pieces that help you put it down.
+              Everyday essentials, beauty and gifts that help you slow down.
             </p>
 
             {email && (

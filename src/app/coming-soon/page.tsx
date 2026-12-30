@@ -27,8 +27,7 @@ export default function ComingSoonPage() {
           Opening soon.
         </h1>
         <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">
-          Only the top-selling tech, home and everyday essentials, in one place.
-          We&apos;re putting the finishing touches on the shop.
+          Only the top-selling essentials, beauty and gifts, in one place.
         </p>
 
         <ComingSoonForm />

@@ -7,7 +7,7 @@ import { getAllProducts } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "Shop everything",
   description:
-    "Every Offline House product in one place: chargers, cables, power banks, phone cases, home, living, beauty and everyday essentials.",
+    "Every Offline House product in one place: essentials, beauty and gifting.",
   alternates: { canonical: "/collections" },
 };
 

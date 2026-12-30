@@ -32,19 +32,19 @@ export default function DeliveryPage() {
           id: "where",
           title: "Where we deliver",
           paragraphs: [
-            "We deliver anywhere in South Africa. Deliveries to remote or rural areas can take a little longer than the estimates below.",
+            "Delivery is by courier. We deliver to street addresses in South Africa only. We do not deliver to PO boxes or outside South Africa.",
             "We do not deliver outside South Africa at the moment.",
           ],
         },
         {
           id: "options",
           title: "Delivery options and prices",
-          paragraphs: ["Choose the option you want at checkout."],
+          paragraphs: ["Delivery is by courier."],
           list: [
             ...SHIPPING_OPTIONS.map(
-              (o) => `${o.label}: ${rand(o.price)}, ${o.eta}.`,
+              (o) => `${o.label}: ${rand(o.price)} per package, ${o.eta}.`,
             ),
-            `Free standard delivery on orders of ${rand(FREE_DELIVERY_THRESHOLD)} or more.`,
+            `Courier fees are free on orders of ${rand(FREE_DELIVERY_THRESHOLD)} or more.`,
           ],
         },
         {

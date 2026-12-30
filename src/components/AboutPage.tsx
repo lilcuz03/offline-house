@@ -24,7 +24,7 @@ type AboutPageProps = {
 
 /* PLACEHOLDER copy. Replace every line with your real story before launch. */
 const DEFAULT_HEADLINE =
-  "We make the things that keep your tech running, so you can look up.";
+  "We pick the everyday things worth having, so you can look up.";
 const DEFAULT_INTRO =
   "Offline House started with a simple idea: the best technology is the kind you stop thinking about.";
 const DEFAULT_CHAPTERS: Chapter[] = [
