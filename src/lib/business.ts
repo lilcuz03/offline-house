@@ -18,7 +18,7 @@ export const BUSINESS = {
   vatNumber: "",
   /** A physical address (a street address, not a PO box). */
   address: "",
-  email: "",
+  email: "contact@offlinehouse.co.za",
   phone: "",
   /** WhatsApp number: digits only with the country code, e.g. 27821234567. Shows a WhatsApp button on the Help and Contact pages. */
   whatsapp: "",

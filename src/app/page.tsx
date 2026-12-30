@@ -4,8 +4,9 @@ import CategoryShowcase from "../components/home/categoryshowcase";
 import BestSellersLive from "@/components/home/BestSellersLive";
 import Manifesto from "@/components/home/manifasto";
 import DealsLive from "@/components/home/DealsLive";
-import Reviews from "@/components/home/reviews";
 import Newsletter from "@/components/home/newsletter";
+import BrandedPrinting from "@/components/home/BrandedPrinting";
+import ServiceQuality from "@/components/home/ServiceQuality";
 
 export default function Home() {
   return (
@@ -26,7 +27,11 @@ export default function Home() {
       <Suspense fallback={null}>
         <DealsLive />
       </Suspense>
+      <BrandedPrinting />
       {/* <Reviews /> */}
+      <Suspense fallback={null}>
+        <ServiceQuality />
+      </Suspense>
       <Newsletter />
       {/* Next sections go here */}
     </>
