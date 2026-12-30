@@ -59,7 +59,7 @@ const SAMPLE: Product[] = [
   {
     id: "2",
     slug: "travel-organiser",
-  name: "Travel Organiser",
+    name: "Travel Organiser",
     category: "Essentials",
     price: 159,
     rating: 4.6,
@@ -208,6 +208,10 @@ export default function BestSellers({
     };
   }, [railMetrics]);
 
+  // Arrows and the progress bar only make sense when there is more to scroll to
+  const scrollable = !(atStart && atEnd);
+  const single = items.length === 1;
+
   useEffect(
     () => () => {
       if (addedTimer.current) clearTimeout(addedTimer.current);
@@ -247,7 +251,7 @@ export default function BestSellers({
       aria-labelledby="best-sellers-heading"
       className="mx-2 overflow-hidden rounded-[32px] bg-ink text-white sm:mx-4 sm:rounded-[48px]"
     >
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-24">
         {/* Heading + controls */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div>
@@ -275,24 +279,28 @@ export default function BestSellers({
                 →
               </span>
             </Link>
-            <button
-              type="button"
-              aria-label="Previous products"
-              onClick={() => scrollByPage(-1)}
-              disabled={atStart}
-              className={arrowBtn}
-            >
-              <ArrowIcon dir="left" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next products"
-              onClick={() => scrollByPage(1)}
-              disabled={atEnd}
-              className={arrowBtn}
-            >
-              <ArrowIcon dir="right" />
-            </button>
+            {scrollable && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous products"
+                  onClick={() => scrollByPage(-1)}
+                  disabled={atStart}
+                  className={arrowBtn}
+                >
+                  <ArrowIcon dir="left" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next products"
+                  onClick={() => scrollByPage(1)}
+                  disabled={atEnd}
+                  className={arrowBtn}
+                >
+                  <ArrowIcon dir="right" />
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -315,7 +323,7 @@ export default function BestSellers({
               <li
                 key={p.id}
                 style={{ transitionDelay: `${Math.min(i, 5) * 90}ms` }}
-                className={`w-[72%] shrink-0 snap-start transition-[opacity,transform] duration-[900ms] ${EASE} sm:w-[44%] md:w-[31%] lg:w-[23.5%] ${
+                className={`${single ? "mx-auto w-full max-w-sm sm:mx-0" : "w-[72%] sm:w-[44%] md:w-[31%] lg:w-[23.5%]"} shrink-0 snap-start transition-[opacity,transform] duration-[900ms] ${EASE} ${
                   seen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
                 }`}
               >
@@ -464,15 +472,17 @@ export default function BestSellers({
         </ul>
 
         {/* Scroll progress: the thumb follows the rail */}
-        <div
-          aria-hidden="true"
-          className="relative mt-8 h-px w-full bg-white/20"
-        >
-          <span
-            className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-gold transition-[left,width] duration-200 ease-out"
-            style={{ left: `${thumb.l}%`, width: `${thumb.w}%` }}
-          />
-        </div>
+        {scrollable && (
+          <div
+            aria-hidden="true"
+            className="relative mt-8 h-px w-full bg-white/20"
+          >
+            <span
+              className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-gold transition-[left,width] duration-200 ease-out"
+              style={{ left: `${thumb.l}%`, width: `${thumb.w}%` }}
+            />
+          </div>
+        )}
 
         <Link
           href={href}
