@@ -13,23 +13,27 @@ const HEADLINES: Record<string, string> = {
 
 const DELAY = 6000;
 
+/* The box around the picture has the same shape as the picture itself,
+   so nothing is ever cropped: 3:2 on desktop, 2:3 on phones and tablets. */
 function Picture({ slug, first }: { slug: string; first: boolean }) {
-  const common = { alt: "", fill: true, sizes: "100vw" } as const;
+  const common = { alt: "", fill: true } as const;
   const wide = getImageProps({
     ...common,
+    sizes: "60rem",
     src: `/slides/${slug}-wide.png`,
   }).props;
   const tall = getImageProps({
     ...common,
+    sizes: "(min-width: 640px) 30rem, 100vw",
     src: `/slides/${slug}-tall.png`,
   }).props;
 
   return (
     <picture>
       <source
-        media="(min-width: 768px)"
+        media="(min-width: 1024px)"
         srcSet={wide.srcSet}
-        sizes="100vw"
+        sizes="60rem"
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -37,7 +41,7 @@ function Picture({ slug, first }: { slug: string; first: boolean }) {
         alt=""
         loading={first ? "eager" : "lazy"}
         fetchPriority={first ? "high" : "auto"}
-        className="object-cover"
+        className="object-contain"
       />
     </picture>
   );
@@ -82,28 +86,26 @@ export default function HeroSlides() {
         onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
         onPointerLeave={() => setHover(false)}
         onTouchStart={() => setPaused(true)}
-        onFocusCapture={() => setPaused(true)}
+        onFocusCapture={(e) =>
+          e.target.matches(":focus-visible") && setHover(true)
+        }
+        onBlurCapture={() => setHover(false)}
         className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
       >
         {CATEGORIES.map((c, i) => (
           <Link
             key={c.slug}
             href={`/collections/${c.slug}`}
-            style={{ "--accent": c.accent } as React.CSSProperties}
-            className="group relative isolate block h-[72svh] min-h-[28rem] w-full shrink-0 snap-start overflow-hidden bg-[color-mix(in_srgb,var(--accent)_30%,var(--ivory))] md:h-[min(40rem,70svh)]"
+            className="group relative isolate block w-full shrink-0 snap-start overflow-hidden bg-[#f9eee4] lg:h-[min(40rem,70svh)]"
           >
-            <span className="absolute inset-0 -z-20 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]">
+            <span className="relative mx-auto block aspect-[2/3] w-full max-w-[30rem] sm:max-lg:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:mx-0 lg:aspect-[3/2] lg:h-full lg:w-auto lg:max-w-none lg:[mask-image:linear-gradient(to_right,transparent,black_18%)]">
               <Picture
                 slug={c.slug}
                 first={i === 0}
               />
             </span>
             <span
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-gradient-to-t from-ivory/95 via-ivory/20 to-transparent md:bg-gradient-to-r md:from-ivory/85 md:via-ivory/30"
-            />
-            <span
-              className={`mx-auto flex h-full max-w-7xl flex-col items-center justify-end px-5 pb-10 text-center transition-all duration-1000 sm:px-6 md:items-start md:justify-center md:pb-0 md:text-left ${
+              className={`absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl flex-col items-center px-5 pb-4 text-center transition-all duration-1000 sm:px-6 lg:inset-y-0 lg:items-start lg:justify-center lg:pb-0 lg:text-left ${
                 active === i
                   ? "translate-y-0 opacity-100"
                   : "translate-y-4 opacity-0"
@@ -112,10 +114,10 @@ export default function HeroSlides() {
               <span className="text-xs uppercase tracking-[0.3em] text-gold-deep">
                 {c.label}
               </span>
-              <span className="mt-3 max-w-[12ch] font-serif text-[clamp(2.75rem,6vw,5rem)] font-light leading-[1] text-ink">
+              <span className="mt-2 font-serif text-[clamp(1.75rem,8vw,2.5rem)] font-light leading-[1] text-ink lg:mt-3 lg:max-w-[12ch] lg:text-[clamp(3rem,5vw,5rem)]">
                 {HEADLINES[c.slug] ?? c.label}
               </span>
-              <span className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-7 text-sm text-white">
+              <span className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-7 text-sm text-white transition-transform duration-500 group-hover:scale-105 lg:mt-6 lg:h-12">
                 Shop {c.label.toLowerCase()} →
               </span>
             </span>
