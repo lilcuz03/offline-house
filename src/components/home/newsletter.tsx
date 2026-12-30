@@ -80,8 +80,8 @@ export default function Newsletter({ onSubscribe }: NewsletterProps) {
           }`}
         />
 
-        <div className="relative grid gap-10 px-6 pb-6 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-16">
-          <div className="lg:col-span-7">
+        <div className="relative grid grid-cols-1 gap-10 px-6 pb-6 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-16">
+          <div className="min-w-0 lg:col-span-7">
             <h2
               id="newsletter-heading"
               className="max-w-[14ch] font-serif text-[clamp(2.5rem,6vw,4.75rem)] font-light leading-[0.98] tracking-[-0.01em] text-ink"
@@ -94,7 +94,7 @@ export default function Newsletter({ onSubscribe }: NewsletterProps) {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             {!connected ? (
               <form
                 onSubmit={submit}
@@ -125,7 +125,7 @@ export default function Newsletter({ onSubscribe }: NewsletterProps) {
                     placeholder="Your email address"
                     aria-invalid={status === "error"}
                     aria-describedby="newsletter-msg"
-                    className="min-w-0 flex-1 bg-transparent px-5 py-3 text-[15px] text-ink placeholder:text-muted/70 focus:outline-none"
+                    className="min-w-0 flex-1 w-full bg-transparent px-4 py-3 sm:px-5 text-[15px] text-ink placeholder:text-muted/70 focus:outline-none"
                   />
                   {/* hidden honeypot */}
                   <input
@@ -140,7 +140,7 @@ export default function Newsletter({ onSubscribe }: NewsletterProps) {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className={`group relative inline-flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink px-6 text-sm text-white transition-transform duration-500 ${EASE} hover:scale-[1.03] active:scale-[0.97] disabled:pointer-events-none sm:px-8`}
+                    className={`group relative inline-flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink px-5 text-sm text-white transition-transform duration-500 ${EASE} hover:scale-[1.03] active:scale-[0.97] disabled:pointer-events-none sm:px-8`}
                   >
                     <span
                       aria-hidden="true"
